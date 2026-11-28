@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Early Birthday White Chicken! 🐔💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #ffd6e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #main-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        #chicken {
+            font-size: 70px;
+            cursor: pointer;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            margin-bottom: 5px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.05); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-5deg); }
+            75% { transform: translateX(5px) rotate(5deg); }
+        }
+
+        @keyframes floatPhoto {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 26px;
+            margin: 5px 0 3px 0;
+            text-shadow: 2px 2px 4px rgba(214,51,132,0.2);
+        }
+
+        h1.name {
+            color: #c2185b;
+            font-size: 34px;
+            margin: 0 0 8px 0;
+            text-shadow: 2px 2px 6px rgba(194,24,91,0.25);
+        }
+
+        .subtitle {
+            color: #ad1457;
+            font-size: 15px;
+            margin: 0 0 15px 0;
+            font-style: italic;
+        }
+
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .photo-frame {
+            position: relative;
+            animation: floatPhoto 3s ease-in-out infinite;
+        }
+
+        .photo-frame:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 8px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(214,51,132,0.25);
+            transform: rotate(-5deg);
+            border: 3px solid #f8bbd0;
+        }
+
+        .photo-frame:nth-child(2) .polaroid {
+            transform: rotate(5deg);
+        }
+
+        .polaroid img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .polaroid p {
+            color: #c2185b;
+            font-size: 11px;
+            margin: 5px 0 0 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .photo-deco {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 24px;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        .photo-frame:nth-child(2) .photo-deco {
+            right: auto;
+            left: -10px;
+            animation-delay: 0.5s;
+        }
+
+        .countdown-box {
+            background: rgba(255,255,255,0.7);
+            border-radius: 20px;
+            padding: 18px;
+            margin: 12px 0;
+            box-shadow: 0 8px 32px rgba(214,51,132,0.15);
+            border: 2px solid #f8bbd0;
+        }
+
+        .countdown-box p {
+            color: #c2185b;
+            font-size: 13px;
+            margin: 0 0 8px 0;
+            font-weight: bold;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .time-unit {
+            text-align: center;
+        }
+
+        .time-value {
+            background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 12px;
+            padding: 8px 12px;
+            min-width: 55px;
+        }
+
+        .time-label {
+            color: #ad1457;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .message-card {
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            padding: 22px;
+            margin: 12px 0;
+            box-shadow: 0 8px 32px rgba(214,51,132,0.12);
+            border: 2px solid #fce4ec;
+            text-align: left;
+        }
+
+        .message-card p {
+            color: #880e4f;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .joke-section {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 12px 0;
+            box-shadow: 0 8px 25px rgba(255,152,0,0.15);
+            border: 2px dashed #ffb74d;
+        }
+
+        .joke-section p:first-child {
+            color: #e65100;
+            font-size: 13px;
+            margin: 0 0 8px 0;
+            font-weight: bold;
+        }
+
+        #joke-text {
+            color: #bf360c;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .bf-message {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 12px 0;
+            border: 2px solid #a5d6a7;
+        }
+
+        .bf-message p {
+            color: #2e7d32;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            margin: 8px 4px;
+            color: white;
+        }
+
+        .btn:hover { transform: scale(1.05); }
+        .btn:active { transform: scale(0.95); }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #ec407a, #d63384);
+            box-shadow: 0 4px 15px rgba(236,64,122,0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #ab47bc, #8e24aa);
+            box-shadow: 0 4px 15px rgba(171,71,188,0.4);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            box-shadow: 0 3px 10px rgba(255,152,0,0.3);
+            font-size: 12px;
+            padding: 8px 20px;
+            margin-top: 10px;
+        }
+
+        #wish-display {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+            border-radius: 15px;
+            padding: 18px;
+            margin: 12px 0;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #f48fb1;
+        }
+
+        #wish-text {
+            color: #ad1457;
+            font-size: 14px;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .cake {
+            font-size: 55px;
+            margin: 12px 0;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        .footer {
+            color: #c2185b;
+            font-size: 11px;
+            margin-top: 8px;
+            opacity: 0.7;
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div id="hearts-container"></div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main content -->
+    <div id="main-content">
+        <!-- Chicken emoji -->
+        <div id="chicken" onclick="chickenClick()">🐔</div>
+
+        <!-- Title -->
+        <h1>Happy Early Birthday,</h1>
+        <h1 class="name">White Chicken! 🐔💖</h1>
+
+        <!-- Subtitle -->
+        <p class="subtitle">(aka Fatima — the queen of pink & paintings 🎨)</p>
+
+        <!-- PHOTO GALLERY -->
+        <div class="photo-gallery">
+            <div class="photo-frame">
+                <div class="polaroid">
+                    <img src="fatima1.jpg" alt="Baby Fatima 1" onerror="this.src='https://via.placeholder.com/160x160/f8bbd0/c2185b?text=Baby+Fatima+🐣'">
+                    <p>Baby White Chicken 🐣</p>
+                </div>
+                <div class="photo-deco">🎀</div>
+            </div>
+            <div class="photo-frame">
+                <div class="polaroid">
+                    <img src="fatima2.jpg" alt="Baby Fatima 2" onerror="this.src='https://via.placeholder.com/160x160/f8bbd0/c2185b?text=Birthday+Girl+👶'">
+                    <p>The Birthday Girl! 👶💖</p>
+                </div>
+                <div class="photo-deco">🌸</div>
+            </div>
+        </div>
+
+        <!-- Birthday countdown -->
+        <div class="countdown-box">
+            <p>⏰ Countdown to November 29:</p>
+            <div class="countdown-timer">
+                <div class="time-unit">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message card -->
+        <div class="message-card">
+            <p>
+                Dear Fatima 🎀<br><br>
+                Happy early birthday, White Chicken! 🐔 I couldn't wait even one more day to start celebrating you. From this adorable pink baby to the talented painter you are now — you've always been pure cuteness overload! 🎨💕<br><br>
+                May your birthday be as colorful as your paintings and as sweet as you are! 🌸
+            </p>
+        </div>
+
+        <!-- JOKE SECTION -->
+        <div class="joke-section">
+            <p>😂 Joke of the Day for White Chicken:</p>
+            <p id="joke-text">"Why did the white chicken cross the road? To get to Fatima's birthday party before everyone else... because even the chickens know SHE'S the main event! 🐔🎉"</p>
+            <button class="btn btn-orange" onclick="newJoke()">😂 Another Joke!</button>
+        </div>
+
+        <!-- Gay Chicken BF note -->
+        <div class="bf-message">
+            <p>
+                🐔🏳️‍🌈 <b>Special message from your Gay Chicken BF:</b><br>
+                "Cluck cluck baby, you're still the hottest chick in the coop! Even after all these years, you make my feathers flutter! Happy early birthday my talented hen! 🐔💚💙💜"
+            </p>
+        </div>
+
+        <!-- Buttons -->
+        <button class="btn btn-pink" onclick="newWish()">🎲 Birthday Wish</button>
+        <button class="btn btn-purple" onclick="celebrate()">🎉 Celebrate!</button>
+
+        <!-- Wish display -->
+        <div id="wish-display">
+            <p id="wish-text">Click for a special wish! ✨</p>
+        </div>
+
+        <!-- Cake -->
+        <div class="cake">🎂</div>
+
+        <p class="footer">Made with 💕 for the one & only White Chicken 🐔</p>
+    </div>
+
+    <script>
+        // Floating hearts
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            const hearts = ['💕', '💖', '🌸', '💗', '🎨', '✨', '🐔', '🎀'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.className = 'floating-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animation = `float ${Math.random() * 5 + 5}s linear forwards`;
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 700);
+
+        // Countdown to Nov 29
+        function updateCountdown() {
+            const now = new Date();
+            const year = now.getFullYear();
+            let birthday = new Date(year, 10, 29, 0, 0, 0);
+            if (now > birthday) birthday = new Date(year + 1, 10, 29, 0, 0, 0);
+
+            const diff = birthday - now;
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Birthday wishes
+        const wishes = [
+            "🎨 May your year be painted with the most beautiful colors, just like your art, Fatima!",
+            "🐔 Cluck yeah! Another year of being the most fabulous white chicken around!",
+            "🌸 Wishing you a birthday as soft, sweet and lovely as light pink!",
+            "🖌️ May every brushstroke of your life create a masterpiece this year!",
+            "💕 Happy early birthday to the girl who makes everything prettier just by existing!",
+            "🎂 May your birthday cake be as sweet as your paintings are beautiful!",
+            "✨ Here's to another year of you being the main character, White Chicken! 🐔👑",
+            "🌷 May your day be filled with pink, paint, and pure happiness!",
+            "🎈 Wishing the most talented painter the most colorful birthday ever!",
+            "💖 You deserve all the love, cake, and art supplies in the world! Happy early bday!",
+            "🐔🏳️‍🌈 Even your gay chicken BF is strutting with pride today — it's almost YOUR day!",
+            "🎁 Early birthday hugs! Because someone this special deserves extra celebration time!",
+            "👶 From this cute pink baby to a gorgeous painter — you've always been a masterpiece!"
+        ];
+
+        let wishIndex = 0;
+        function newWish() {
+            const display = document.getElementById('wish-display');
+            const text = document.getElementById('wish-text');
+            display.style.animation = 'none';
+            setTimeout(() => {
+                text.textContent = wishes[wishIndex];
+                display.style.animation = 'popIn 0.5s ease forwards';
+                wishIndex = (wishIndex + 1) % wishes.length;
+            }, 50);
+        }
+
+        // Jokes
+        const jokes = [
+            '"Why did the white chicken cross the road? To get to Fatima's birthday party before everyone else... because even the chickens know SHE'S the main event! 🐔🎉"',
+            '"What do you call a painter who's also a chicken? An ART-EGG-TIST! Just like you, Fatima! 🎨🐔😂"',
+            '"Why does Fatima never argue with her paintbrush? Because it always has a good POINT! 🖌️😂"',
+            '"What did the gay chicken BF say to Fatima? \"You're the only hen for me, cluck yeah!\" 🐔🏳️‍🌈💕"',
+            '"Why is Fatima like a pink crayon? Because she makes everything more COLORFUL! 🌸🖍️😂"',
+            '"What's Fatima's favorite type of music? Anything with a good BEAK! 🐔🎵😂"',
+            '"Why did the chicken go to the art gallery? To see Fatima's paintings, obviously! 🎨🐔"',
+            '"Knock knock! Who's there? Chicken! Chicken who? Chicken to see if Fatima got her birthday cake yet! 🎂🐔😂"'
+        ];
+
+        let jokeIndex = 0;
+        function newJoke() {
+            const jokeText = document.getElementById('joke-text');
+            jokeText.style.animation = 'none';
+            setTimeout(() => {
+                jokeText.textContent = jokes[jokeIndex];
+                jokeText.style.animation = 'popIn 0.5s ease forwards';
+                jokeIndex = (jokeIndex + 1) % jokes.length;
+            }, 50);
+        }
+
+        // Confetti
+        function celebrate() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#f8bbd0', '#f48fb1', '#ec407a', '#ffd6e8', '#fce4ec', '#e91e63', '#ffb6c1', '#fff0f5', '#a5d6a7', '#ce93d8'];
+            const confetti = [];
+
+            for (let i = 0; i < 180; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 10 - 5
+                });
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+
+                confetti.forEach(c => {
+                    if (c.y < canvas.height + 20) {
+                        active = true;
+                        c.y += c.speed;
+                        c.angle += c.spin;
+                        ctx.save();
+                        ctx.translate(c.x, c.y);
+                        ctx.rotate(c.angle * Math.PI / 180);
+                        ctx.fillStyle = c.color;
+                        ctx.fillRect(-c.w/2, -c.h/2, c.w, c.h);
+                        ctx.restore();
+
+                        if (Math.random() > 0.98) c.x += Math.random() * 4 - 2;
+                    }
+                });
+
+                frame++;
+                if (active && frame < 300) requestAnimationFrame(animate);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            animate();
+        }
+
+        // Chicken click easter egg
+        let clickCount = 0;
+        function chickenClick() {
+            clickCount++;
+            const chicken = document.getElementById('chicken');
+            chicken.style.animation = 'shake 0.3s ease';
+            setTimeout(() => { chicken.style.animation = 'bounce 2s infinite'; }, 300);
+
+            if (clickCount === 5) {
+                alert
